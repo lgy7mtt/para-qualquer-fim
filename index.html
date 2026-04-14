@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pra Você ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<section class="hero" style="background-image: url('foto-casal.jpg')">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content fade-up">
+
+        <h1>Oi, minha princesa</h1>
+
+        <h2>quando se sentir triste, abre esse site...</h2>
+
+        <p>eu odeio te ver triste</p>
+        <p>então decidi fazer esse site pra quando se sentir assim</p>
+
+        <!-- 💜 CONTADOR BONITO -->
+        <div class="counter-box">
+
+            <h3>nosso tempo juntos 💜</h3>
+
+            <div class="counter-grid">
+
+                <div class="counter-item">
+                    <span id="days">0</span>
+                    <small>dias</small>
+                </div>
+
+                <div class="counter-item">
+                    <span id="hours">0</span>
+                    <small>horas</small>
+                </div>
+
+                <div class="counter-item">
+                    <span id="minutes">0</span>
+                    <small>min</small>
+                </div>
+
+                <div class="counter-item">
+                    <span id="seconds">0</span>
+                    <small>seg</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <button onclick="location.href='historia.html'">
+            Aperte para Continuar 💗
+        </button>
+
+    </div>
+
+</section>
+
+<script>
+const el = document.querySelector(".fade-up");
+
+window.addEventListener("load", () => {
+    if (el) el.classList.add("show");
+});
+
+// 💜 DATA DO NAMORO
+const startDate = new Date("2026-01-18T00:00:00");
+
+function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const seconds = Math.floor(diff / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const hours = Math.floor(minutes / 60);
+    const days = Math.floor(hours / 24);
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours % 24;
+    document.getElementById("minutes").innerText = minutes % 60;
+    document.getElementById("seconds").innerText = seconds % 60;
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+</script>
+
+</body>
+</html>

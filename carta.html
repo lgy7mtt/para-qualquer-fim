@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="blue-bg">
+
+<!-- NAV FINAL (SEM PLAYLIST/CONTADOR) -->
+<div class="nav">
+    <a href="index.html">Início</a>
+    <a href="historia.html">História</a>
+    <a href="galeria.html">Momentos</a>
+</div>
+
+<section>
+
+    <h2 class="fade-up">cartinhas pra você 💌</h2>
+
+    <div class="letters">
+
+        <!-- CARTA LIBERADA -->
+        <div class="letter-card fade-up">
+            <h3 class="letter-title">pra quando sua mente pesar</h3>
+            <span class="date">14/04/2026</span>
+            <button onclick="openLetter('carta1')">Ler cartinha</button>
+        </div>
+
+        <!-- CARTA BLOQUEADA -->
+        <div class="letter-card fade-up">
+            <h3 class="letter-title">próxima cartinha...</h3>
+            <span class="date">em breve</span>
+            <button onclick="openLocked()">🔒 Bloqueada</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <div class="modal-content fade-up">
+
+        <span class="close" onclick="closeLetter()">✖</span>
+
+        <!-- CARTA ORIGINAL (INTACTA) -->
+        <div id="carta1" class="letter-text">
+
+            <p>oii minha princesa, são 4:37 da manhã e eu estou terminando esse sitezinho que eu fiz, espero que vc goste da ideia. eu quero sempre estar atualizando ele com fotos e nossos momentos.</p>
+
+            <p>talvez eu até adicione mais coisas lá na frente, mas no momento foi o que a minha criatividade conseguiu alcançar.</p>
+
+            <p>então, decidi escrever essa carta pra tentar tranquilizar sua mente. eu sei que quando a gente pensa demais no passado do outro, isso martela na mente, mesmo querendo não pensar.</p>
+
+            <p>de madrugada esses pensamentos ficam piores comigo, mas eu sempre tento fazer com que não me afete. é difícil, mas depois de um tempo passa.</p>
+
+            <p>eu não me orgulho das coisas que fiz no passado, infelizmente eu não consigo apagar nada, mesmo querendo muito. porque pra mim, a minha vida começou depois que vc chegou.</p>
+
+            <p>eu só quero tentar fazer com que vc entenda que eu sou feito pra vc. eu entendo que sua mente pensa demais, e comigo é a mesma coisa, mas eu sempre tento ignorar essas distrações e não queria que esse tipo de coisa afetasse nosso relacionamento.</p>
+
+            <p>hoje eu passei o dia tão triste, pensando em vc o tempo todo e não conseguimos nos falar direito... eu sinto muito a sua falta. eu detesto qualquer distância que tem entre a gente, ainda mais quando estamos longe e ficar sem conversar com vc dói meu coraçãozinho.</p>
+
+            <p>na nossa conversa de hj eu até falei que não sabia como te ajudar, mas eu espero que esse site funcione pra cada vez que vc se sentir mal, vc entrar aqui e relembrar nossos momentos.</p>
+
+            <p>eu sempre falei que ia fazer de tudo pelo relacionamento, não foi? então eu tô levando isso muito a sério.</p>
+
+            <p>sempre que eu te vejo triste ou pensativa com alguma coisa, meu coração dói junto. eu queria muito ter o poder de pegar todas as suas dores e jogar pra mim, te deixar livre de qualquer dor e pensamentos ruins.</p>
+
+            <p>eu não quero que essas coisas arruinem o que a gente construiu até hoje, me entende? ainda mais se o assunto for passado.</p>
+
+            <p>é claro que de vez em quando surge um pensamento ou outro, mas não quero que seja algo que arruine tudo. porque vejo muitos relacionamentos terminando dessa forma, e não queria que o meu fosse assim...</p>
+
+            <p>eu espero que vc entenda meu ponto, e que a minha ideia de criar esse sitezinho te conforte, pq eu quero te ver bem sempre, meu amor.</p>
+
+            <p>eu tô a madrugada inteira fazendo isso, e ainda posso fazer mais que isso... meu amor por vc não tem limite, eu faço até o impossível por vc.</p>
+
+            <p>eu sou seu melhor amigo e sempre quero que vc compartilhe tudo cmg, como eu tbm irei compartilhar contigo.</p>
+
+            <p>essa é a primeira cartinha do site, brevemente vou fazer atualizações nele quando me der ideias, mas eu espero q vc goste...</p>
+
+            <p>eu te amo muito, princesa.</p>
+
+        </div>
+
+        <!-- CARTA BLOQUEADA -->
+        <div id="locked" class="letter-text">
+            <p>essa cartinha ainda não está pronta...</p>
+            <p>mas prometo que em breve você vai poder ler ela 💌</p>
+            <p>aguarda só mais um pouquinho ❤️</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".fade-up").forEach(el => {
+    observer.observe(el);
+});
+
+function openLetter(id){
+    document.getElementById("modal").style.display = "flex";
+    document.querySelectorAll(".letter-text").forEach(el => el.style.display = "none");
+    document.getElementById(id).style.display = "block";
+}
+
+function openLocked(){
+    document.getElementById("modal").style.display = "flex";
+    document.querySelectorAll(".letter-text").forEach(el => el.style.display = "none");
+    document.getElementById("locked").style.display = "block";
+}
+
+function closeLetter(){
+    document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="blue-bg">
+
+<div class="nav">
+    <a href="historia.html">← História</a>
+    <a href="carta.html">Cartas 💌</a>
+</div>
+
+<section>
+
+    <h2 class="fade-up">nossos momentos</h2>
+
+    <div class="gallery">
+
+    <div class="card fade-up"><img src="foto1.jpg"><div class="caption">eu amo te amar</div></div>
+    <div class="card fade-up"><img src="foto2.jpg"><div class="caption">mesmo estando longe, eu te sinto</div></div>
+    <div class="card fade-up"><img src="foto3.jpg"><div class="caption">para qualquer fim...</div></div>
+    <div class="card fade-up"><img src="foto4.jpg"><div class="caption">você é a razão do meu viver</div></div>
+    <div class="card fade-up"><img src="foto5.jpg"><div class="caption">você é meu lugar favorito</div></div>
+    <div class="card fade-up"><img src="foto6.jpg"><div class="caption">contigo tudo faz sentido</div></div>
+    <div class="card fade-up"><img src="foto7.jpg"><div class="caption">eu escolheria vc mil vezes</div></div>
+    <div class="card fade-up"><img src="foto8.jpg"><div class="caption">você é meu lar</div></div>
+    <div class="card fade-up"><img src="foto9.jpg"><div class="caption">eu penso em vc o tempo todo</div></div>
+    <div class="card fade-up"><img src="foto10.jpg"><div class="caption">meu coração é seu</div></div>
+    <div class="card fade-up"><img src="foto11.jpg"><div class="caption">meu estresse... e também minha paz</div></div>
+    <div class="card fade-up"><img src="foto12.jpg"><div class="caption">juro não te afastar</div></div>
+    <div class="card fade-up"><img src="foto13.jpg"><div class="caption">vc é minha escolha todos os dias</div></div>
+    <div class="card fade-up"><img src="foto14.jpg"><div class="caption">você é tudo pra mim</div></div>
+    <div class="card fade-up"><img src="foto15.jpg"><div class="caption">eu nunca vou soltar sua mão</div></div>
+    <div class="card fade-up"><img src="foto16.jpg"><div class="caption">seremos nós dois, sempre</div></div>
+    <div class="card fade-up"><img src="foto17.jpg"><div class="caption">eu tenho medo de te perder...</div></div>
+    <div class="card fade-up"><img src="foto18.jpg"><div class="caption">eu quero um futuro com você</div></div>
+    <div class="card fade-up"><img src="foto19.jpg"><div class="caption">eu sou completamente seu</div></div>
+    <div class="card fade-up"><img src="foto20.jpg"><div class="caption">vou te proteger sempre</div></div>
+    <div class="card fade-up"><img src="foto21.jpg"><div class="caption">eu nasci pra te amar</div></div>
+    <div class="card fade-up"><img src="foto22.jpg"><div class="caption">nada vai nos separar</div></div>
+    <div class="card fade-up"><img src="foto23.jpg"><div class="caption">sempre vai ser vc</div></div>
+    <div class="card fade-up"><img src="foto24.jpg"><div class="caption">você é incrivel</div></div>
+    <div class="card fade-up"><img src="foto25.jpg"><div class="caption">obrigado por tudo</div></div>
+    <div class="card fade-up"><img src="foto26.jpg"><div class="caption">eu te amo, liriah</div></div>
+    <div class="card fade-up"><img src="foto27.jpg"><div class="caption">eu não me imagino sem vc</div></div>
+
+</div>
+    </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+    <img id="lightbox-img">
+</div>
+
+<script>
+const images = [...document.querySelectorAll(".card img")];
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+let currentIndex = 0;
+
+function openImage(index){
+    currentIndex = index;
+    lightbox.style.display = "flex";
+    setTimeout(() => lightbox.classList.add("show"), 10);
+    lightboxImg.src = images[index].src;
+}
+
+function closeLightbox(){
+    lightbox.classList.remove("show");
+    setTimeout(() => lightbox.style.display = "none", 200);
+}
+
+images.forEach((img, index) => {
+    img.addEventListener("click", () => openImage(index));
+});
+
+// swipe mobile
+let startX = 0;
+
+lightbox.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+});
+
+lightbox.addEventListener("touchend", (e) => {
+    let endX = e.changedTouches[0].clientX;
+
+    if (startX - endX > 50 && currentIndex < images.length - 1) {
+        openImage(currentIndex + 1);
+    }
+
+    if (endX - startX > 50 && currentIndex > 0) {
+        openImage(currentIndex - 1);
+    }
+});
+
+// fechar clicando fora
+lightbox.addEventListener("click", (e) => {
+    if(e.target === lightbox) closeLightbox();
+});
+
+// fade fix scroll
+const els = document.querySelectorAll(".fade-up");
+
+window.addEventListener("scroll", () => {
+    els.forEach(el => {
+        if(el.getBoundingClientRect().top < window.innerHeight - 50){
+            el.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
